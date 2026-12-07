@@ -1,0 +1,14 @@
+name: Security
+
+on:
+  push:
+    branches-ignore:
+      - 'main'
+
+concurrency:
+  group: "${{ github.workflow }} @ ${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  security:
+    uses: CalcGuard/pyplatform/.github/workflows/security.default.yaml@main
